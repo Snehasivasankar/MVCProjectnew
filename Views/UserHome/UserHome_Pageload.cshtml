@@ -1,0 +1,118 @@
+﻿@model MVCProjectnew.Models.SearchCls
+@{
+    ViewBag.Title = "UserHome_Pageload";
+}
+
+<h2>Explore Opportunities:Find Your Dream Job</h2>
+<br/>
+<div>
+    <div>
+        @using (Html.BeginForm("searchjob_click", "UserHome", FormMethod.Post))
+        {
+            <table style="width:100%;border:1px solid lightgray;background-color:cornsilk;">
+                <tr>
+                    <td style="width:25%;padding-right:10px;">
+                        @Html.TextBoxFor(m => m.insertse.Company_name,
+                 new { @style = "width:100%;", placeholder = "Company Name" })
+                    </td>
+                    <td style="width:25%;padding-right:10px;">
+                        @Html.TextBoxFor(m => m.insertse.Job_title,
+                 new { @style = "width:100%;", placeholder = "Job Title" })
+                    </td>
+                    <td style="width:25%;padding-right:10px;">
+                        @Html.TextBoxFor(m => m.insertse.Qualification,
+                 new { @style = "width:100%;", placeholder = "Qualification" })
+                    </td>
+                    <td style="width:25%;padding-right:10px;">
+                        @Html.TextBoxFor(m => m.insertse.skills,
+                 new { @style = "width:100%;", placeholder = "Skills" })
+                    </td>
+                    <td style="width:25%;text-align:right;">
+                        <input type="submit" value="Search"
+                               class="buttons" style="background-color:navy;color:white;padding:5px 10px;" />
+                    </td>
+                </tr>
+                </table>
+                <br/>
+                <table class="table w3-container">
+                    <tr>
+                        
+                        <th>
+                            <label>Company Name</label>
+
+
+                        </th>
+                        
+                        <th>
+                            <label>Job</label>
+                        </th>
+                        <th>
+                            <label>Skills</label>
+                        </th>
+                        <th>
+                            <label>Qualification</label>
+                        </th>
+                        
+                        <th>
+                        <label>Experience</label>
+                        </th>
+                        <th>
+                        <label>Location</label>
+                        </th>
+                        <th>
+                        <label>Salary</label>
+                        </th>
+                        
+                        <th>
+                        <label>End Date</label>
+                        </th>
+                    </tr>
+         
+                @foreach (var item in Model.selectjob)
+                {
+                <tr style="background-color:cornsilk">
+               
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Company_name)
+                    </td>
+                   
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Job_title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.skills)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Qualification)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Experience)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Location)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Salary)
+                    </td>
+                    <td>
+                     
+                        @item.End_date.ToString("dd-MM-yyyy")
+                    
+
+                    </td>
+                    <td>
+                        @Html.ActionLink("Apply Now", "Application_load", "Application", new {Job_id = item.Job_id, Company_id = item.Company_id },
+                 new { @class = "button" })
+                    </td>
+
+
+                </tr>
+                }
+           
+        </table>
+        }
+        </div>
+        </div>
+
+  
+

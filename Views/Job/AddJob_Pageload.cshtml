@@ -1,0 +1,82 @@
+﻿@model MVCProjectnew.Models.JobInsertCls
+@{
+    ViewBag.Title = "AddJob_Pageload";
+}
+
+<h2>Job Registration</h2>
+<div>
+    @using (Html.BeginForm("AddJob_Click", "Job", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Job Title:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobtitle)
+            @Html.ValidationMessageFor(m => m.jobtitle)
+        </div>
+        <div>
+            <label>Skills:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.skills)
+            @Html.ValidationMessageFor(m => m.skills)
+        </div>
+        <div>
+            <label>Qualification</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.qualification)
+            @Html.ValidationMessageFor(m => m.qualification)
+        </div>
+
+        <div>
+            <label>Experience:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.experience)
+            @Html.ValidationMessageFor(m => m.experience)
+        </div>
+        <div>
+            <label>Location:</label>
+        </div>
+        <div>
+
+            @Html.TextBoxFor(m => m.location)
+            @Html.ValidationMessageFor(m => m.location)
+
+        </div>
+        <div>
+            <label>Salary:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.salary)
+            @Html.ValidationMessageFor(m => m.salary)
+        </div>
+        <div>
+            <label>Start Date</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.sdate)
+            @Html.ValidationMessageFor(m => m.sdate)
+
+        </div>
+        <div>
+            <label>End date</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.edate)
+            @Html.ValidationMessageFor(m => m.edate)
+        </div>
+        <div>
+            <input type="submit" value="Insert" class="btn btn-primary" />
+            @Html.DisplayFor(m => m.jobmsg)
+        </div>
+
+
+    }
+
+</div>
+
+
+
+

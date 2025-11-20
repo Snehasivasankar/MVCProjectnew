@@ -1,0 +1,62 @@
+﻿@model MVCProjectnew.Models.ApplicationCls
+@{
+    ViewBag.Title = "Application_load";
+}
+
+
+<div class="container mt-5 d-flex justify-content-center align-items-center">
+    <div class="card shadow p-4" style="width:30rem;">
+        <div class="col-md-8">
+            @foreach (var job in Model.selectjobdetails)
+            {
+                <div class="card shadow p-4">
+
+                <h2 class="text-primary">@job.Job_title</h2>
+                <h5 class="mb-4"><strong>Company Name:@job.Company_name</strong></h5>
+
+
+
+                <div class="mb-2"><strong>Skills Required: @job.skills</strong></div>
+                <div class="mb-2"><strong>Qualification: @job.Qualification</strong></div>
+                <div class="mb-2"><strong>Experience: @job.Experience</strong></div>
+                <div class="mb-2"><strong>Salary: ₹@job.Salary.ToString("N0")</strong></div>
+                <div class="mb-2"><strong>End Date: @job.End_date.ToShortDateString()</strong></div>
+                <div class="mb-2"><strong>Location: @job.Location</strong></div>
+
+                <hr />
+                     <form enctype="multipart/form-data" method="post" action="@Url.Action("Application_click", "Application")">
+
+
+                        <div class="form-group">
+                        <label><strong>Add Resume:</strong></label>
+                        <input type="file" name="file" class="form-control-file" required />
+                        </div>
+
+                        <input type="hidden" name="jobid" value="@job.Job_id" />
+
+
+                         @if (ViewBag.isapplied == 1)
+                          {
+                             <button class="btn btn-secondary" disabled>Already Applied</button>
+                          }
+                          else
+                          {
+                             <button type="submit" class="btn btn-success">Apply Now</button>
+                          }
+                   
+            
+
+                     </form>
+
+                 </div>
+                 
+         
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
